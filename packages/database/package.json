@@ -1,0 +1,19 @@
+{
+  "name": "@rotationtv/database",
+  "version": "0.1.0",
+  "private": true,
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "scripts": {
+    "build": "tsc",
+    "migrate": "supabase db push",
+    "generate": "supabase gen types typescript --project-id xynkgaxfwvpcixissxdz > src/generated.ts"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.0",
+    "supabase": "^1.190.0"
+  }
+}

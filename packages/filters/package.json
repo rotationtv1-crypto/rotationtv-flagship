@@ -1,0 +1,13 @@
+{
+  "name": "@rotationtv/filters",
+  "version": "0.1.0",
+  "private": true,
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "dependencies": {
+    "@mediapipe/face_mesh": "^0.4.0",
+    "@mediapipe/camera_utils": "^0.3.0",
+    "@mediapipe/drawing_utils": "^0.3.0"
+  },
+  "devDependencies": { "typescript": "^5.5.0" }
+}
