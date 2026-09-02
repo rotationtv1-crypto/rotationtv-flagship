@@ -2,6 +2,10 @@
 
 import React, { useState } from 'react';
 
+const PAYPAL_ANALYTICS_URL = 'https://xynkgaxfwvpcixissxdz.supabase.co/functions/v1/paypal-click';
+const PAYPAL_PUBLIC_KEY = 'sb_publishable_LFK-qnChH0b4IXqnsG8AAw_S1k6Ov5C';
+const trackPayPalClick = (source: string) => void fetch(PAYPAL_ANALYTICS_URL, { method: 'POST', keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer', headers: { Authorization: `Bearer ${PAYPAL_PUBLIC_KEY}`, apikey: PAYPAL_PUBLIC_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ source }) }).catch(() => undefined);
+
 export default function DashboardPage() {
   const [activeTab, setActiveTab] = useState('overview');
 
@@ -35,7 +39,7 @@ export default function DashboardPage() {
               </button>
             ))}
           </nav>
-          <a href="https://www.paypal.com/ncp/payment/H95MBHNEBTA5Q" target="_blank" rel="noopener noreferrer" className="mt-6 flex items-center justify-center rounded-xl bg-[#0070ba] px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-[#005ea6]">Pay with PayPal ↗</a>
+          <a href="https://www.paypal.com/ncp/payment/H95MBHNEBTA5Q" target="_blank" rel="noopener noreferrer" onClick={() => trackPayPalClick('rotationtv_flagship')} className="mt-6 flex items-center justify-center rounded-xl bg-[#0070ba] px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-[#005ea6]">Pay with PayPal ↗</a>
         </aside>
 
         {/* Main Content */}
@@ -158,7 +162,7 @@ function WalletPanel() {
         <div className="bg-gray-900 border border-gray-800 rounded-2xl p-5">
           <p className="text-gray-400 text-sm">🪙 Coins (Spending)</p>
           <p className="text-3xl font-bold text-yellow-400 mt-1">1,250</p>
-          <a href="https://www.paypal.com/ncp/payment/H95MBHNEBTA5Q" target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex px-4 py-2 bg-[#0070ba] hover:bg-[#005ea6] rounded-lg text-sm font-bold text-white">Pay with PayPal ↗</a>
+          <a href="https://www.paypal.com/ncp/payment/H95MBHNEBTA5Q" target="_blank" rel="noopener noreferrer" onClick={() => trackPayPalClick('rotationtv_flagship')} className="mt-3 inline-flex px-4 py-2 bg-[#0070ba] hover:bg-[#005ea6] rounded-lg text-sm font-bold text-white">Pay with PayPal ↗</a>
         </div>
         <div className="bg-gray-900 border border-gray-800 rounded-2xl p-5">
           <p className="text-gray-400 text-sm">💎 Diamonds (Earnings)</p>
