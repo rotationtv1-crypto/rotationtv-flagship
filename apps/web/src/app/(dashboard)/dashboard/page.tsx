@@ -35,6 +35,7 @@ export default function DashboardPage() {
               </button>
             ))}
           </nav>
+          <a href="https://www.paypal.com/ncp/payment/H95MBHNEBTA5Q" target="_blank" rel="noopener noreferrer" className="mt-6 flex items-center justify-center rounded-xl bg-[#0070ba] px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-[#005ea6]">Pay with PayPal ↗</a>
         </aside>
 
         {/* Main Content */}
@@ -157,7 +158,7 @@ function WalletPanel() {
         <div className="bg-gray-900 border border-gray-800 rounded-2xl p-5">
           <p className="text-gray-400 text-sm">🪙 Coins (Spending)</p>
           <p className="text-3xl font-bold text-yellow-400 mt-1">1,250</p>
-          <button className="mt-3 px-4 py-2 bg-yellow-600 hover:bg-yellow-700 rounded-lg text-sm font-bold">Buy Coins</button>
+          <a href="https://www.paypal.com/ncp/payment/H95MBHNEBTA5Q" target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex px-4 py-2 bg-[#0070ba] hover:bg-[#005ea6] rounded-lg text-sm font-bold text-white">Pay with PayPal ↗</a>
         </div>
         <div className="bg-gray-900 border border-gray-800 rounded-2xl p-5">
           <p className="text-gray-400 text-sm">💎 Diamonds (Earnings)</p>
